@@ -281,7 +281,9 @@ html:not(.anim) .hero__shade,html:not(.anim) .hero__end,html:not(.anim) .hero__h
 
 /* KONTAKT */
 .contact{padding:clamp(80px,10vw,150px) 0;background:var(--paper)}
-.contact__grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.85fr);gap:clamp(28px,4.5vw,72px);margin-top:clamp(34px,4.5vw,60px);align-items:start}
+.contact__grid{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:clamp(24px,3vw,48px);margin-top:clamp(34px,4.5vw,60px);align-items:stretch}
+.contact__form{display:flex;flex-direction:column;min-width:0}
+.contact__form .form{flex:1}
 .form{background:var(--white);border:1.5px solid var(--esp);box-shadow:8px 8px 0 var(--lime);padding:clamp(20px,3vw,40px);display:grid;gap:18px}
 .form__row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .fld{display:grid;gap:6px}
@@ -315,7 +317,7 @@ html:not(.anim) .hero__shade,html:not(.anim) .hero__end,html:not(.anim) .hero__h
 .form__ok-btns .btn{white-space:normal;word-break:break-all}
 .linkbtn{justify-self:start;background:none;border:0;padding:4px 0;font-weight:700;text-decoration:underline;text-underline-offset:3px}
 .form.is-sent>:not(.form__ok){display:none}
-.contact__side{display:grid;gap:22px}
+.contact__side{display:flex;flex-direction:column;gap:18px;min-width:0}
 .card{background:var(--esp);color:var(--cream);padding:clamp(22px,2.6vw,32px)}
 .card__name{font-family:var(--display);font-weight:800;font-size:28px;color:#fff;letter-spacing:-.02em}
 .card address{font-style:normal;margin-top:6px;font-size:17px;line-height:1.5}
@@ -325,15 +327,16 @@ html:not(.anim) .hero__shade,html:not(.anim) .hero__end,html:not(.anim) .hero__h
 .card__big:hover{color:var(--lime)}
 .hours{margin:20px 0 0;display:grid;gap:4px;font-size:15.5px}
 .hours div{display:grid;grid-template-columns:72px 1fr;gap:10px;padding:6px 0;border-bottom:1px solid rgba(241,232,216,.14)}
+.hours dt,.hours dd{white-space:nowrap}
 .hours dt{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--lime);padding-top:3px}
 .hours dd{margin:0}
 .card__meta{margin-top:16px;font-size:11.5px;color:rgba(241,232,216,.7)}
 .soc{display:inline-flex;align-items:center;gap:10px;margin-top:18px;min-height:44px;padding:8px 14px 8px 10px;border:1.5px solid rgba(241,232,216,.4);color:var(--cream);text-decoration:none;font-weight:700}
 .soc .ico{width:24px;height:24px;color:var(--lime)}
 .soc:hover{border-color:var(--lime);color:#fff}
-.map{margin:0}
-.map__box{position:relative;aspect-ratio:5/7;overflow:hidden;border:1.5px solid var(--esp);background:var(--paper2)}
-.map__box img{width:100%;height:100%;object-fit:cover}
+.map{margin:0;display:flex;flex-direction:column;flex:1 1 auto;min-height:0}
+.map__box{position:relative;flex:1 1 auto;min-height:220px;overflow:hidden;border:1.5px solid var(--esp);background:var(--paper2)}
+.map__box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:51% 50%}
 .map__pin{position:absolute;transform:translate(-50%,-100%);display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .map__pin b{order:1;display:grid;padding:7px 11px;background:var(--esp);color:#fff;font-family:var(--display);font-weight:700;font-size:15px;line-height:1.1;white-space:nowrap;box-shadow:4px 4px 0 var(--lime)}
 .map__pin small{font-family:var(--mono);font-weight:500;font-size:10.5px;letter-spacing:.05em;color:var(--lime);margin-top:3px}
@@ -341,7 +344,32 @@ html:not(.anim) .hero__shade,html:not(.anim) .hero__end,html:not(.anim) .hero__h
 .map figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:15px}
 .map figcaption .mono{font-size:10.5px;color:var(--muted)}
 .map__open{font-weight:700;color:var(--walnut)}
-@media (max-width:900px){.contact__grid{grid-template-columns:1fr}.contact__side{grid-template-columns:1fr 1fr;align-items:start}}
+/* compact contact card on the two-column desktop layout, so the map under it gets a useful height */
+@media (min-width:901px){
+  .card{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:20px;align-items:start;padding:22px 26px 20px}
+  .card__name{grid-column:1;font-size:26px}
+  .card address{grid-column:1}
+  .card__links{grid-column:2;grid-row:1/span 2;margin-top:0;justify-items:start;align-content:start}
+  .card__big{white-space:nowrap;word-break:normal}
+  .hours{grid-column:1/-1;margin-top:14px;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:6px 16px}
+  .hours div{grid-template-columns:auto auto;gap:8px;border-bottom:0;padding:4px 0}
+  .card__meta{grid-column:1;align-self:center;margin-top:10px}
+  .card .soc{grid-column:2;justify-self:start;margin-top:8px;min-height:40px;padding-top:6px;padding-bottom:6px}
+}
+@media (min-width:901px) and (max-width:1240px){
+  .card{display:block;padding:22px 24px 20px}
+  .card__links{margin-top:14px}
+  .hours{margin-top:14px;display:flex;flex-wrap:wrap;gap:2px 22px}
+  .hours div{border-bottom:0;padding:3px 0}
+  .card__meta{margin-top:12px}
+  .card .soc{margin-top:14px}
+}
+@media (max-width:900px){
+  .contact__grid{grid-template-columns:1fr}
+  .contact__side{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:20px;align-items:stretch}
+  .map__box{min-height:300px}
+}
+@media (max-width:640px){.contact__side{grid-template-columns:1fr}.map__box{flex:none;aspect-ratio:4/3;min-height:0}}
 @media (max-width:640px){.contact__side{grid-template-columns:1fr}.form__row{grid-template-columns:1fr}.form{box-shadow:5px 5px 0 var(--lime)}}
 
 /* FOOTER */
